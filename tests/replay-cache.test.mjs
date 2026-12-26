@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { TrafficReplay } from './road-motion.js';
-import { campaignSlot } from './campaign-art.js';
+import { TrafficReplay } from '../road-motion.js';
+import { campaignSlot } from '../campaign-art.js';
 const manifest={type:'sumo_lane_replay',version:1,step:1,start:0,end:9,zone:'test',origin:[0,0],scale:1e-8,ids:['v'],chunks:Array.from({length:10},(_,i)=>({file:String(i),first:i,last:i}))};
 const network={zone:'test',lanes:[{id:'lane',length:100,shape:[[0,0],[0,100]],next:[],edge:'road'}]};
 const replay=new TrafficReplay(manifest,network,async file=>{

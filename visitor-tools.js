@@ -1,36 +1,47 @@
+// Copy buttons, project e-mails and the back-to-top button.
 (() => {
-  'use strict';
-  const i18n=window.PORTFOLIO_I18N,t=key=>i18n.visitor(key);
-  const email='sanyghali@gmail.com';
-  async function copyText(button,text) {
-    const group=button.closest('.di-copy-group'),status=group.querySelector('.di-copy-status'),manual=group.querySelector('.di-copy-manual');
-    manual.hidden=true;status.textContent='';
+  const i18n = window.PORTFOLIO_I18N;
+  const email = 'sanyghali@gmail.com';
+
+  async function copy(button, text) {
+    const group = button.closest('.di-copy-group');
+    const status = group.querySelector('.di-copy-status');
+    const manual = group.querySelector('.di-copy-manual');
+    const input = manual.querySelector('input');
+    manual.hidden = true;
+    // Emptied first, so a second identical message is announced again.
+    status.textContent = '';
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent=t('copied');
-    } catch {
-      status.textContent=t('copyFailed');manual.hidden=false;
-      const input=manual.querySelector('input');input.value=text;input.focus();input.select();
+      status.textContent = i18n.visitor('copied');
+    } catch (error) {
+      console.warn('Clipboard unavailable:', error);
+      status.textContent = i18n.visitor('copyFailed');
+      manual.hidden = false;
+      input.value = text;
+      input.focus();
+      input.select();
     }
   }
-  const copyEmail=document.querySelector('[data-copy-email]');
-  if(copyEmail){copyEmail.hidden=false;copyEmail.addEventListener('click',()=>copyText(copyEmail,email));}
-  document.querySelectorAll('[data-project]').forEach(group=>{
-    const id=group.dataset.project,title=document.getElementById(id).querySelector('h3').textContent.trim().replace(/\s+/g,' ');
-    // Share this deployment and section, excluding query parameters and stale anchors.
-    const url=new URL(location.pathname,location.origin);url.hash=id;
-    const button=group.querySelector('.di-project-copy');button.hidden=false;
-    button.addEventListener('click',()=>copyText(button,url.href));
-    const link=group.querySelector('.di-project-email');
-    link.href='mailto:'+email+'?subject='+encodeURIComponent(t('projectSubject')+title)+'&body='+encodeURIComponent(t('greeting')+'\n\n'+t('projectBody')+'\n'+title+'\n'+url.href+'\n\n');
-  });
-  const top=document.querySelector('.di-back-top');
-  const updateTop=()=>{top.hidden=scrollY<600;};
-  addEventListener('scroll',updateTop,{passive:true});updateTop();
-  top.addEventListener('click',event=>{
-    event.preventDefault();
-    const title=document.querySelector('#profile h1');title.tabIndex=-1;title.focus({preventScroll:true});
-    history.replaceState(null,'','#profile');
-    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });
+
+  function offerCopy(button, text) {
+    button.hidden = false;
+    button.addEventListener('click', () => copy(button, text));
+  }
+
+  offerCopy(document.querySelector('[data-copy-email]'), email);
+
+  for (const group of document.querySelectorAll('[data-project]')) {
+    const id = group.dataset.project;
+    const title = document.getElementById(id).querySelector('h3').textContent.trim();
+    // The shared link leaves out query parameters.
+    const url = `${location.origin}${location.pathname}#${id}`;
+    const body = [i18n.visitor('greeting'), '', i18n.visitor('projectBody'), title, url, '', ''].join('\n');
+    const subject = encodeURIComponent(i18n.visitor('projectSubject') + title);
+    group.querySelector('.di-project-email').href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    offerCopy(group.querySelector('.di-project-copy'), url);
+  }
+
+  const backToTop = document.querySelector('.di-back-top');
+  new IntersectionObserver(([hero]) => { backToTop.hidden = hero.isIntersecting; }).observe(document.getElementById('profile'));
 })();

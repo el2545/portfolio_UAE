@@ -1,5 +1,7 @@
 # Diagnostic des cartes — fichiers sources et corrections
 
+> Document historique : il décrit une version antérieure du site. Pour l'état actuel, voir `README.md`.
+
 ## Ce qui est confirmé
 
 Le ZIP fourni contient **17 fichiers** : 4 PDF, 10 JSON SUMO, 1 classeur Excel, 1 portrait et 1 page HTML. L’HTML joint séparément et l’HTML du ZIP sont identiques. Chaque entrée du ZIP a été lue et son empreinte SHA-256 comparée aux copies de travail. Les quatre PDF ont été extraits ; le mémoire et ses annexes cartographiques ont été examinés pour comprendre la méthode. Les trois feuilles du classeur ont été parcourues, y compris leurs formules et leurs avertissements. Les dix exports JSON ont été analysés intégralement.

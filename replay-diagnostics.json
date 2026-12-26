@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "method": "Computed from every published one-second FCD record. stoppedShare: records below 0.1 m/s. reappearances: a vehicle ID absent for at least one second that returns later; consistent with a SUMO teleport, not proof of one, and a lower bound because a vehicle that never returns is not counted.",
+ "zones": {
+  "maarif": {
+   "records": 2832172,
+   "vehicles": 7134,
+   "meanSpeedKmh": 14.1,
+   "maxSpeedKmh": 129.4,
+   "stoppedShare": 0.64,
+   "peakVehicles": 1904,
+   "finalVehicles": 1904,
+   "reappearances": 342,
+   "reappearedVehicles": 326,
+   "medianWaitBeforeGap": 300,
+   "waitedAtLeast290s": 342
+  },
+  "hay_hassani": {
+   "records": 1724336,
+   "vehicles": 3581,
+   "meanSpeedKmh": 9.2,
+   "maxSpeedKmh": 130.2,
+   "stoppedShare": 0.769,
+   "peakVehicles": 1095,
+   "finalVehicles": 1094,
+   "reappearances": 316,
+   "reappearedVehicles": 289,
+   "medianWaitBeforeGap": 300,
+   "waitedAtLeast290s": 316
+  },
+  "ben_msick": {
+   "records": 916282,
+   "vehicles": 3600,
+   "meanSpeedKmh": 37.6,
+   "maxSpeedKmh": 129.8,
+   "stoppedShare": 0.21,
+   "peakVehicles": 320,
+   "finalVehicles": 314,
+   "reappearances": 39,
+   "reappearedVehicles": 39,
+   "medianWaitBeforeGap": 300,
+   "waitedAtLeast290s": 39
+  },
+  "sidi_maarouf": {
+   "records": 2165241,
+   "vehicles": 3584,
+   "meanSpeedKmh": 13.2,
+   "maxSpeedKmh": 128.7,
+   "stoppedShare": 0.7,
+   "peakVehicles": 1217,
+   "finalVehicles": 1216,
+   "reappearances": 205,
+   "reappearedVehicles": 194,
+   "medianWaitBeforeGap": 300,
+   "waitedAtLeast290s": 205
+  },
+  "bd_mohammed_v": {
+   "records": 2197354,
+   "vehicles": 3554,
+   "meanSpeedKmh": 9,
+   "maxSpeedKmh": 128.9,
+   "stoppedShare": 0.774,
+   "peakVehicles": 1208,
+   "finalVehicles": 1208,
+   "reappearances": 358,
+   "reappearedVehicles": 324,
+   "medianWaitBeforeGap": 300,
+   "waitedAtLeast290s": 357
+  }
+ }
+}

@@ -6,6 +6,7 @@
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#061b2f">
     <title>Page not found — El Ghali Sany</title>
+    <base href="/portfolio_UAE/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <style>
       body { font: 18px/1.7 system-ui, sans-serif; max-width: 56rem; margin: 3rem auto; padding: 1rem; background: #f4f1ea; color: #17202a; }
@@ -15,12 +16,10 @@
       :focus-visible { outline: 3px solid #066ca5; outline-offset: 4px; }
     </style>
     <script>
-      (() => {
-        const path = location.pathname.replace(/\/+$/, "");
-        const base = "/portfolioV";
-        const routes = { [`${base}/en`]: `${base}/`, [`${base}/fr`]: `${base}/fr.html`, [`${base}/ar`]: `${base}/ar.html` };
-        if (routes[path]) location.replace(routes[path] + location.hash);
-      })();
+      // Short language addresses, such as /portfolio_UAE/fr, lead to the matching page.
+      const [, folder, language] = location.pathname.split("/");
+      const page = { en: "", fr: "fr.html", ar: "ar.html" }[language];
+      if (page !== undefined) location.replace(`/${folder}/${page}${location.hash}`);
     </script>
   </head>
   <body>

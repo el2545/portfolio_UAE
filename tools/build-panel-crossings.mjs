@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
-import { crossesGate } from './panel-workshop-model.js';
-import { lanePoint } from './road-motion.js';
-const root=new URL('./',import.meta.url),read=async file=>JSON.parse(await fs.readFile(new URL(file,root),'utf8'));
+import { crossesGate } from '../panel-workshop-model.js';
+import { lanePoint } from '../road-motion.js';
+const root=new URL('../',import.meta.url),read=async file=>JSON.parse(await fs.readFile(new URL(file,root),'utf8'));
 const sites=(await read('advertising-sites.json')).zones,result={version:1,method:'Same-lane forward crossing of the midpoint of the illustrative segment between consecutive one-second FCD samples. Crossing time is linearly interpolated; lane changes, arrivals without a previous sample and discontinuities are excluded. Not a full road count or measured advertising exposure.',zones:{}};
 for(const [zone,panels] of Object.entries(sites)){
  const manifest=await read(zone+'_traffic.json'),network=await read(manifest.network);

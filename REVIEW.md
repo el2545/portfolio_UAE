@@ -1,5 +1,7 @@
 # Portfolio — amélioration du 11 septembre 2026
 
+> Document historique : il décrit une version antérieure du site. Pour l'état actuel, voir `README.md`.
+
 ## Parcours observé sur la version en ligne, avant modification
 
 1. **Accueil et navigation — lisibilité à corriger.** Le portrait et la hiérarchie éditoriale donnent une identité cohérente. Les liens inactifs du menu se confondent avec le fond bleu nuit. Le correctif réduit la priorité du style global des liens pour laisser leurs couleurs propres aux composants.
